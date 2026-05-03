@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Proposal 💖</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  margin-top: 120px;
+}
+
+.active {
+  display: block;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 18px;
+  border: none;
+  margin: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.yes {
+  background: #28a745;
+  color: white;
+}
+
+.no {
+  background: #dc3545;
+  color: white;
+  position: absolute;
+}
+
+.fixed {
+  position: static !important;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div id="s1" class="screen active">
+  <h2>Kaise ho? 😊</h2>
+
+  <button class="yes fixed" onclick="next('s2')">Theek</button>
+  <button class="no fixed" onclick="next('s2')">No</button>
+</div>
+
+<!-- STEP 2 -->
+<div id="s2" class="screen">
+  <h2>Ik baat puchun? 🤔</h2>
+
+  <button class="yes" onclick="next('s3')">Han</button>
+  <button class="no" onmouseover="move(this)">Nah</button>
+</div>
+
+<!-- STEP 3 -->
+<div id="s3" class="screen">
+  <h2>Pakka? 😌</h2>
+
+  <button class="yes" onclick="next('s4')">Han</button>
+  <button class="no" onmouseover="move(this)">Nah</button>
+</div>
+
+<!-- STEP 4 -->
+<div id="s4" class="screen">
+  <h2>Abiha 💖</h2>
+  <p>Do you like me?</p>
+
+  <button class="yes" onclick="next('s5')">Yes ❤️</button>
+  <button class="no" onmouseover="move(this)">No 💔</button>
+</div>
+
+<!-- FINAL -->
+<div id="s5" class="screen">
+  <h2>I knew it 😌❤️</h2>
+  <p style="font-size:20px;">Made my day 💖</p>
+
+  <div style="margin-top:40px; font-size:18px;">
+    ✨ From Hassan ✨
+  </div>
+</div>
+
+<script>
+
+function show(id){
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function next(id){
+  show(id);
+}
+
+function move(btn){
+  btn.style.top = Math.random() * 400 + "px";
+  btn.style.left = Math.random() * 300 + "px";
+}
+
+</script>
+
+</body>
+</html>
